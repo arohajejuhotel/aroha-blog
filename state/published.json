@@ -3205,13 +3205,69 @@
      "성산일출봉"
     ]
    }
+  },
+  {
+   "date": "2026-11-30",
+   "ko_topic": "d261130",
+   "ko_images": [
+    "surroundings-2ea8db05.jpg",
+    "surroundings-a3badf5d.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms2/website/60/1260460.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/00/3550600_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/02/3550602_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "parking",
+    "olle",
+    "gs25_breakfast"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@42abdb50742ab8a8864a0d9e8c5aa6109ad2abb2/assets/thumbs/2026-11-30-d261130-ko.jpg",
+   "ko": {
+    "title": "우도 배 시간 완벽정리, 성산항 11월 운항 가이드",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주동부여행",
+     "우도",
+     "성산항",
+     "제주뚜벅이여행"
+    ]
+   },
+   "en_topic": "xgen04",
+   "en_images": [
+    "surroundings-img-5739-79b7a9b5.jpg",
+    "surroundings-img-6144-7362eff9.jpg"
+   ],
+   "en_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "en_points": [
+    "walk_peak",
+    "multilingual",
+    "brand",
+    "all_trips"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@86ae1028643d75d33805c07167c5f2353709c686/assets/thumbs/2026-11-30-xgen04-en.jpg",
+   "en": {
+    "title": "International Driving Permit Jeju: What Foreign Travellers Need to Know",
+    "url": "https://arohajeju.blogspot.com/2026/11/international-driving-permit-jeju-guide.html",
+    "id": "5465083991199308878",
+    "labels": [
+     "Jeju Island Guide",
+     "Car Rental",
+     "Travel Tips",
+     "Seongsan",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-c4603ba2.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/80/4074280_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/79/3321079_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/90/3321090_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/14/3460314_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/92/3035592_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/82/3321082_image2_1.jpg",
@@ -3222,6 +3278,10 @@
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource/98/4098398_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource/99/4098399_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/03/4098403_image2_1.JPG"
+  "https://tong.visitkorea.or.kr/cms/resource/03/4098403_image2_1.JPG",
+  "https://tong.visitkorea.or.kr/cms/resource/80/3554780_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/03/3550603_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/00/3550600_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg"
  ]
 }
