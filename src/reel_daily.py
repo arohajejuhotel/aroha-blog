@@ -21,6 +21,7 @@ import math
 import re
 import sys
 import tempfile
+import time
 import datetime as dt
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -152,10 +153,20 @@ def collect_keywords() -> list:
 
 
 def _ask(client, model: str, content, max_tokens: int = 6000) -> dict:
-    resp = client.messages.create(model=model, max_tokens=max_tokens,
-                                  messages=[{"role": "user", "content": content}])
-    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-    return json.loads(text[text.index("{"): text.rindex("}") + 1], strict=False)
+    # 2026-12-01: 11-29·30 등 GitHub 에서 2~4분 만에 멈춘 날이 잦았다. 답이 JSON 으로 안 오거나
+    # API 가 잠깐 오류를 내면 한 번에 끝나지 않게 3번까지 다시 묻는다.
+    last = None
+    for attempt in range(3):
+        try:
+            resp = client.messages.create(model=model, max_tokens=max_tokens,
+                                          messages=[{"role": "user", "content": content}])
+            text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+            return json.loads(text[text.index("{"): text.rindex("}") + 1], strict=False)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"[warn] AI 응답 실패 ({type(exc).__name__}: {str(exc)[:200]}), 재시도 {attempt + 1}/3")
+            time.sleep(10 * (attempt + 1))
+    raise last
 
 
 PICK = """너는 제주 성산 호텔아로하의 인스타 릴스·네이버 클립 기획자다. 오늘은 {today}이다.
@@ -523,7 +534,11 @@ def main() -> int:
 
         for cand in cands:
             tried.append(cand["place"])
-            info = place_info(key, cand["place"])
+            try:
+                info = place_info(key, cand["place"])
+            except Exception as exc:  # noqa: BLE001
+                print(f"[skip] {cand['place']}: 관광정보 조회 오류 ({type(exc).__name__})")
+                continue
             if not info:
                 print(f"[skip] {cand['place']}: 관광정보 없음")
                 continue
@@ -534,8 +549,12 @@ def main() -> int:
             if len(images) < MIN_PHOTOS:
                 print(f"[skip] {info['title']}: 1유형 사진 {len(images)}장 (최소 {MIN_PHOTOS})")
                 continue
-            script = write_script(client, model, cand, info, images,
-                                  vol.get(cand["keyword"], vol.get(cand["keyword"].replace(" ", ""), 0)))
+            try:
+                script = write_script(client, model, cand, info, images,
+                                      vol.get(cand["keyword"], vol.get(cand["keyword"].replace(" ", ""), 0)))
+            except Exception as exc:  # noqa: BLE001
+                print(f"[skip] {info['title']}: 대본 작성 오류 ({type(exc).__name__}: {str(exc)[:200]})")
+                continue
             if script.get("skip"):
                 print(f"[skip] {info['title']}: {script['skip']}")
                 continue

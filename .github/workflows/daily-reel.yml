@@ -53,12 +53,19 @@ jobs:
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           PLACE: ${{ inputs.place }}
           KEYWORD: ${{ inputs.keyword }}
+        # 2026-12-01: 11-29·30 처럼 중간에 멈추는 날이 잦아 실패하면 한 번 더 돌린다
+        # (오늘 릴스를 이미 만들었으면 reel_daily 가 알아서 건너뛴다)
         run: |
-          if [ -n "$PLACE" ]; then
-            python -m src.reel_daily --place "$PLACE" --keyword "${KEYWORD:-$PLACE}"
-          else
-            python -m src.reel_daily
-          fi
+          for try in 1 2; do
+            if [ -n "$PLACE" ]; then
+              python -m src.reel_daily --place "$PLACE" --keyword "${KEYWORD:-$PLACE}" && exit 0
+            else
+              python -m src.reel_daily && exit 0
+            fi
+            echo "::warning::릴스 ${try}번째 실패 — 1분 뒤 다시 시도"
+            sleep 60
+          done
+          exit 1
 
       - name: Commit state
         if: success()
