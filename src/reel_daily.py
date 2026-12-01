@@ -57,6 +57,8 @@ SEASONS = {
 
 # 후보가 전부 탈락하면 조건을 바꿔 다시 고른다 (2026-11-18 사용자: 장소를 못 찾으면 날씨나 상황으로 조건을 바꿔도 좋다.
 # 비 오는 날 / 아이와 함께 하기 좋은 곳 / 무료로 가기 좋은 곳 / 가족끼리 가기 좋은 곳 / 반려동물과 함께 갈 수 있는 곳 / 외국인 환영 / 노키즈존 / 노을 명소)
+FALLBACK_GAP = 14  # 5차(예전 장소 다시 쓰기)에서 최근 몇 편과는 겹치지 않게 할지
+
 SITUATIONS = [
     "",
     "[조건 변경] 지난 후보가 모두 탈락했다. 계절 꽃·억새 소재 대신 상황형으로 고른다: "
@@ -513,17 +515,30 @@ def main() -> int:
     tried, chosen = [], False
     # 후보가 전부 탈락하는 날(사진 부족·최근에 다룸·제철 아님)이 있어 최대 4번까지 다시 고른다
     # (2026-11-18: 11-11·13·14·17 에 '조건에 맞는 장소를 찾지 못했습니다' 로 릴스가 빠졌다)
-    for rnd in range(1 if args.place else 4):
+    # 2026-12-01: 10-23 이후 39일 중 13일이 빠졌다. 4번 다 탈락해도 비지 않게 5차는 '예전에 릴스로
+    # 만들어 사진이 넉넉하다고 확인된 장소' 중 오래된 것부터 다시 쓴다 (최근 FALLBACK_GAP 편과는 안 겹치게).
+    fallback = False
+    for rnd in range(1 if args.place else 5):
         if args.place:
             cands = [{"keyword": args.keyword or args.place, "place": args.place, "hook": args.hook or "현지인추천"}]
+        elif rnd == 4:
+            fallback = True
+            near = {r["place"] for r in state["reels"][-FALLBACK_GAP:]}
+            # 예전 키워드는 계절(단풍 등)이 지났을 수 있어 계절 없는 키워드로 바꾼다
+            cands = [{"keyword": "제주 가볼만한곳", "place": r["place"], "hook": "현지인추천"}
+                     for r in state["reels"][:-FALLBACK_GAP] if r["place"] not in near and r["place"] not in tried]
         else:
             recent = [r["place"] for r in state["reels"][-40:]]
             used = recent + tried
             listing = "\n".join(f"- {k['query']} (월 {k['volume']:,}회)" for k in kws[:90])
             seasons = ", ".join(f"{k} {m[0]}~{m[-1]}월" for k, m in SEASONS.items())
-            cands = _ask(client, model, PICK.format(today=day, keywords=listing, seasons=seasons,
-                                                    used=", ".join(used) or "(없음)",
-                                                    situation=SITUATIONS[min(rnd, len(SITUATIONS) - 1)]))["candidates"]
+            try:
+                cands = _ask(client, model, PICK.format(today=day, keywords=listing, seasons=seasons,
+                                                        used=", ".join(used) or "(없음)",
+                                                        situation=SITUATIONS[min(rnd, len(SITUATIONS) - 1)]))["candidates"]
+            except Exception as exc:  # noqa: BLE001
+                print(f"[warn] 후보 고르기 실패 ({type(exc).__name__})")
+                continue
             cands = [c for c in cands if c.get("place") and c["place"] not in used]
             off = [c for c in cands if any(now().month not in m for _, m in season_of(c.get("keyword", "")))] if rnd < 2 else []
             if off:
@@ -542,7 +557,8 @@ def main() -> int:
             if not info:
                 print(f"[skip] {cand['place']}: 관광정보 없음")
                 continue
-            if any(r["place"] == info["title"] for r in state["reels"][-40:]) and not args.place:
+            window = FALLBACK_GAP if fallback else 40
+            if any(r["place"] == info["title"] for r in state["reels"][-window:]) and not args.place:
                 print(f"[skip] {info['title']}: 최근에 다룸")
                 continue
             images = [im for im in (download(p["url"]) for p in info["photos"][:12]) if im]
