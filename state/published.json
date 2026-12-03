@@ -3328,13 +3328,70 @@
      "일출명소"
     ]
    }
+  },
+  {
+   "date": "2026-12-04",
+   "ko_topic": "d261204",
+   "ko_images": [
+    "surroundings-img-5872-f5775ce2.jpg",
+    "room-dsc09407-3e8e084a.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource/93/4075293_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/84/4075284_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/4075287_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "basecamp",
+    "ratings",
+    "ocean_view"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@13493d283a5e68f1e12bd61648c686dc835f4414/assets/thumbs/2026-12-04-d261204-ko.jpg",
+   "ko": {
+    "title": "제주 동쪽 맛집, 월정리·세화·김녕까지 하루 동선",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주동부여행",
+     "월정리맛집",
+     "세화맛집",
+     "김녕맛집",
+     "성산맛집"
+    ]
+   },
+   "en_topic": "xgen05",
+   "en_images": [
+    "amenity-gs25-b60a76fd.jpg",
+    "room-standard-04-57e3fd35.jpg"
+   ],
+   "en_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "en_points": [
+    "walk_peak",
+    "ocean_view",
+    "direct",
+    "luggage"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@6272dce8aa35c233463c6c5ccfe82bc5a7c621e2/assets/thumbs/2026-12-04-xgen05-en.jpg",
+   "en": {
+    "title": "T-money Card Jeju: Buy, Top Up and Ride the Bus",
+    "url": "https://arohajeju.blogspot.com/2026/12/t-money-card-jeju-guide.html",
+    "id": "330816925935592352",
+    "labels": [
+     "Jeju Island Guide",
+     "Jeju Transportation",
+     "T-money Card",
+     "Jeju Bus",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/98/4098398_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/99/4098399_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/03/4098403_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/80/3554780_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/03/3550603_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/3550600_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg",
@@ -3345,6 +3402,10 @@
   "https://tong.visitkorea.or.kr/cms/resource_photo/43/4062943_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/47/4062947_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/27/4088627_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/93/4075293_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/84/4075284_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/87/4075287_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/92/4075292_image2_1.jpg"
  ]
 }
