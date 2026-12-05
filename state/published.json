@@ -3449,13 +3449,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-05",
+   "ko_topic": "d261205",
+   "ko_images": [
+    "exterior-05-fb5e7143.jpg",
+    "surroundings-seongsan-73f59874.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource/74/3477474_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/75/3477475_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/76/3477476_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "sunrise",
+    "multilingual",
+    "direct"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@e7c9436fe573d85eac14fce7c46f6c9bda6ece3e/assets/thumbs/2026-12-05-d261205-ko.jpg",
+   "ko": {
+    "title": "제주 2박3일 코스, 12월엔 성산에서 시작하세요",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "제주2박3일코스",
+     "서귀포여행",
+     "겨울제주여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/86/4064286_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/80/4064280_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-06-c773457b.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/43/4062943_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/47/4062947_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/27/4088627_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
@@ -3466,6 +3493,10 @@
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG"
+  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
+  "https://tong.visitkorea.or.kr/cms/resource/80/3554780_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/71/3554771_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/70/3554770_image2_1.jpg"
  ]
 }
