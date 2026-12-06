@@ -3480,13 +3480,40 @@
      "겨울제주여행"
     ]
    }
+  },
+  {
+   "date": "2026-12-06",
+   "ko_topic": "j06",
+   "ko_images": [
+    "surroundings-23-55725333.jpg",
+    "surroundings-img-6086-40d5cf04.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource/77/3554377_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/78/3554378_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/79/3554379_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "gs25_breakfast",
+    "family",
+    "library"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@a85f9d3aed451e6543d5c10711b395fd554a0f21/assets/thumbs/2026-12-06-j06-ko.jpg",
+   "ko": {
+    "title": "제주 올레길 추천 코스, 처음이라면 이렇게 골라보세요",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "올레길",
+     "제주여행코스",
+     "제주겨울여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource_photo/47/4062947_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/27/4088627_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/93/4075293_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/84/4075284_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/87/4075287_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/92/4075292_image2_1.jpg",
@@ -3497,6 +3524,10 @@
   "https://tong.visitkorea.or.kr/cms/resource/80/3554780_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/71/3554771_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/70/3554770_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource/70/3554770_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/74/3554374_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6086-40d5cf04.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/79/3554379_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/77/3554377_image2_1.jpg"
  ]
 }
