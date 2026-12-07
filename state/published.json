@@ -3511,13 +3511,69 @@
      "제주겨울여행"
     ]
    }
+  },
+  {
+   "date": "2026-12-07",
+   "ko_topic": "s20",
+   "ko_images": [
+    "surroundings-83a96d68.jpg",
+    "surroundings-img-6044-c74b81ba.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "parking",
+    "luggage",
+    "gs25"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@42924ac89222b9ab2087cac502ab0b73cd3ed6d0/assets/thumbs/2026-12-07-s20-ko.jpg",
+   "ko": {
+    "title": "성산 오름 3곳, 일출봉 말고 걸어볼 만한 곳",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "성산오름",
+     "제주겨울여행",
+     "성산일출봉"
+    ]
+   },
+   "en_topic": "xgen07",
+   "en_images": [
+    "amenity-01-1b38201e.jpg",
+    "lobby-01-af294bab.jpg"
+   ],
+   "en_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "en_points": [
+    "walk_peak",
+    "olle",
+    "ratings",
+    "economy"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@3968e976cce365a91538cb36b83c02eddcfe6e6f/assets/thumbs/2026-12-07-xgen07-en.jpg",
+   "en": {
+    "title": "eSIM Jeju Korea: Staying Connected This December Without a Korean Phone Number",
+    "url": "https://arohajeju.blogspot.com/2026/12/esim-jeju-korea-guide.html",
+    "id": "7241178175242488719",
+    "labels": [
+     "Jeju Island Guide",
+     "eSIM",
+     "Wi-Fi",
+     "Travel Tips",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/84/4075284_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/87/4075287_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/92/4075292_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
@@ -3528,6 +3584,10 @@
   "https://tong.visitkorea.or.kr/cms/resource/74/3554374_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6086-40d5cf04.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/79/3554379_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/77/3554377_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource/77/3554377_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5739-79b7a9b5.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-a3badf5d.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-83a96d68.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg"
  ]
 }
