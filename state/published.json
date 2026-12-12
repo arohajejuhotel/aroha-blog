@@ -3753,14 +3753,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-12",
+   "ko_topic": "j07",
+   "ko_images": [
+    "surroundings-a3badf5d.jpg",
+    "surroundings-img-5739-79b7a9b5.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/78/3406878_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/46/4094046_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource_photo/32/3052932_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "multilingual",
+    "ocean_view",
+    "gs25_breakfast"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@efac109984b06342f4c8ddf859f8cc8b6660e962/assets/thumbs/2026-12-12-j07-ko.jpg",
+   "ko": {
+    "title": "서귀포 가볼만한곳, 겨울 하루 코스로 다 돌아보기",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "서귀포가볼만한곳",
+     "서귀포여행코스",
+     "제주겨울여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/03/3550603_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/01/3550601_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/99/3550599_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-2ea8db05.jpg",
@@ -3770,6 +3796,11 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5739-79b7a9b5.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/04/3550604_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/06/3550606_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/amenity-gs25-b60a76fd.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/amenity-gs25-b60a76fd.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/46/4094046_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/44/4094044_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/32/3052932_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/45/4094045_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/01/3011801_image2_1.jpg"
  ]
 }
