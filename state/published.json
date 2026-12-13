@@ -3784,13 +3784,40 @@
      "제주겨울여행"
     ]
    }
+  },
+  {
+   "date": "2026-12-13",
+   "ko_topic": "s21",
+   "ko_images": [
+    "exterior-02-752c4658.jpg",
+    "surroundings-img-6144-7362eff9.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "gs25",
+    "luggage",
+    "economy"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@609a2bb4900c0ce5545dfe704d07b1519c77ae2d/assets/thumbs/2026-12-13-s21-ko.jpg",
+   "ko": {
+    "title": "성산 야경 산책, 12월 밤에 걸어도 되는 길은 어디까지일까요",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "성산야경",
+     "성산밤산책",
+     "성산일출봉"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/01/3550601_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/99/3550599_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-2ea8db05.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/09/4120609_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/lobby-recep-01-328d265d.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5739-79b7a9b5.jpg",
@@ -3801,6 +3828,10 @@
   "https://tong.visitkorea.or.kr/cms/resource/44/4094044_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/32/3052932_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/45/4094045_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/01/3011801_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource/01/3011801_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg"
  ]
 }
