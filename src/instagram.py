@@ -101,7 +101,7 @@ NEARBY = ["성산일출봉", "광치기해변", "섭지코지", "우도"]
 def gather_candidates(env, topic: dict, places: list, manifest: list, usage, recent: set,
                       used_blog: set = frozenset()) -> list:
     """카드 사진 후보: 주제 장소(관광공사 제1유형) → 근처 대표 장소 → 호텔 풍경·외관 → 주제 태그 호텔 사진."""
-    from src import images, settings, tour_photos
+    from src import images, settings, tour_photos, topic_photos
     cands = []
 
     def add_place(ps, limit):
@@ -115,10 +115,16 @@ def gather_candidates(env, topic: dict, places: list, manifest: list, usage, rec
                 cands.append({"url": c["url"], "credit": tour_photos._credit("ko", c["license"])})
                 got += 1
 
-    add_place(places, 8)
-    add_place([p for p in NEARBY if p not in places][:2], 3)
-    hotel = images.pick(manifest, ["surroundings", "exterior"], 6, usage)
-    hotel += images.pick(manifest, topic.get("img", ["surroundings"]), 4, usage)
+    group = topic_photos.match(topic)
+    if group:  # 버스·공항 주제: 글자를 얹어도 되는 묶음 사진 + 호텔 외관
+        cands += [c for c in topic_photos.find(group, topic, "ko", env.image_base, 20, used_blog)
+                  if c["editable"]]
+        hotel = images.pick(manifest, ["exterior"], 6, usage)
+    else:
+        add_place(places, 8)
+        add_place([p for p in NEARBY if p not in places][:2], 3)
+        hotel = images.pick(manifest, ["surroundings", "exterior"], 6, usage)
+        hotel += images.pick(manifest, topic.get("img", ["surroundings"]), 4, usage)
     for img in hotel:
         cands.append({"url": f"{env.image_base}/{img['file']}", "credit": "",
                       "local": str(settings.ROOT / "assets" / "img" / img["file"])})

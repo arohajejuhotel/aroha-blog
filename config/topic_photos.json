@@ -1,0 +1,16 @@
+{
+  "transport": {
+    "match": "버스|대중교통|뚜벅이|차 ?없이|without a car|\\bbus(es)?\\b|public transport|공항에서.*(가는|오는|까지)|airport to |arriving at jeju airport",
+    "skip": "맛집|면세|렌터카를? ?픽업",
+    "photos": [
+      {"file": "bus-stop-island.jpg", "ko": "제주 섬식 버스정류장", "en": "Island-style bus stop in Jeju City", "source": "제주특별자치도(공공누리 제1유형)", "editable": true, "words": ["버스", "bus"]},
+      {"file": "bis-home.jpg", "ko": "제주버스정보시스템 홈페이지 화면", "en": "Jeju Bus Information System website", "source": "제주버스정보시스템 화면", "words": ["정보 시스템", "BIS", "실시간", "시간표"]},
+      {"file": "jeju-airport.jpg", "ko": "제주국제공항", "en": "Jeju International Airport", "source": "Kimhs5400 / Wikimedia Commons (CC BY 4.0)", "editable": true, "words": ["공항", "airport"]},
+      {"file": "jeju-airport-sign.jpg", "ko": "제주국제공항 청사", "en": "Jeju International Airport terminal", "source": "콩가루 / Wikimedia Commons (CC BY-SA 4.0)", "words": ["공항", "airport"]},
+      {"file": "bus-inside.jpg", "ko": "제주 버스 안 노선 안내 화면", "en": "Inside a Jeju bus", "source": "Sgroey / Wikimedia Commons (CC BY-SA 4.0)", "words": ["버스", "bus", "요금", "T-money"]},
+      {"file": "bus-blue.jpg", "ko": "제주 시내를 달리는 파란 버스", "en": "Blue local bus in Jeju", "source": "Kkik5629 / Wikimedia Commons (CC BY-SA 4.0)", "words": ["버스", "bus"]},
+      {"file": "bus-city-tour.jpg", "ko": "제주 시티투어 버스", "en": "Jeju City Tour bus", "source": "km30192002 / Wikimedia Commons (CC BY 4.0)", "editable": true, "words": ["시티투어", "city tour"]},
+      {"file": "seongsan-bus-parking.jpg", "ko": "성산일출봉 주차장의 버스", "en": "Buses at the Seongsan Ilchulbong car park", "source": "gary4now / Wikimedia Commons (CC BY 3.0)", "words": ["성산", "Seongsan"]}
+    ]
+  }
+}

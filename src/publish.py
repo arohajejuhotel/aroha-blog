@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src import demand, figures, gdrive, images, naver, related, render, settings, thumbnail, tour_photos, vision, writer  # noqa: E402
+from src import demand, figures, gdrive, images, naver, related, render, settings, thumbnail, tour_photos, topic_photos, vision, writer  # noqa: E402
 from src.blogger import Blogger  # noqa: E402
 
 KST = ZoneInfo("Asia/Seoul")
@@ -162,6 +162,7 @@ def hotel_for_post(hotel: dict, points: list, lang: str) -> dict:
 TAG_PLACES = {"sunrise-peak": "성산일출봉", "udo": "우도", "seopjikoji": "섭지코지",
               "gwangchigi": "광치기해변"}
 KTO_PER_POST = 3
+TOPIC_PER_POST = 4  # 버스·공항 같은 주제 묶음 사진 (config/topic_photos.json)
 
 
 def topic_places(topic: dict) -> list:
@@ -183,9 +184,16 @@ def make_thumbnail(env, topic, post, lang, picked_hotel, used, day, dry_run):
     """모바일 세로 썸네일을 만들어 주소를 돌려준다. 실패해도 발행은 계속한다."""
     try:
         places = topic_places(topic)
+        group = topic_photos.match(topic)
         # 후보: 변형 가능한 관광공사 사진(Type1) + 호텔이 직접 찍은 사진. Claude 가 보고 고른다.
-        cands = [{"url": c["url"], "credit": tour_photos._credit(lang, c["license"])}
-                 for c in tour_photos.thumbnail_candidates(env.tour_key, places, used)]
+        if group:  # 교통 주제는 관광지 풍경 대신 주제 묶음 사진만 후보로 쓴다
+            cands = [c for c in topic_photos.find(group, topic, lang, env.image_base, 20, used)
+                     if c["editable"]]
+            cands = [c for c in cands if c["url"] not in used] or cands  # 본문과 겹치지 않게
+            picked_hotel = [] if cands else picked_hotel
+        else:
+            cands = [{"url": c["url"], "credit": tour_photos._credit(lang, c["license"])}
+                     for c in tour_photos.thumbnail_candidates(env.tour_key, places, used)]
         cands += [{"url": f"{env.image_base}/{p['file']}", "credit": "",
                    "local": str(settings.ROOT / "assets" / "img" / p["file"])}
                   for p in picked_hotel if p.get("orientation") != "portrait"]
@@ -229,8 +237,11 @@ def save_naver_version(env, topic, post, url, picked, kto, points, day) -> None:
             photos.append(thumb)
         for i, p in enumerate(kto, 1):
             dst = tmp / f"kto{i}.jpg"
-            dst.write_bytes(urllib.request.urlopen(
-                urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
+            if p.get("local"):
+                dst.write_bytes(Path(p["local"]).read_bytes())
+            else:
+                dst.write_bytes(urllib.request.urlopen(
+                    urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
             photos.append(dst)
         photos += [settings.ROOT / "assets" / "img" / p["file"] for p in picked]
         lines = [
@@ -241,7 +252,9 @@ def save_naver_version(env, topic, post, url, picked, kto, points, day) -> None:
             "- 아래 호텔 장점 문장을 거의 그대로 넣는다:",
         ] + [f"  · {p['ko']}" for p in points]
         if kto:
-            lines.append("- 한국관광공사 사진을 쓰므로 글 맨 끝에 '사진 출처: 한국관광공사' 한 줄을 넣는다.")
+            # 썸네일 출처는 썸네일 그림 안에 적혀 있으므로 본문 사진의 출처만 모은다
+            sources = ", ".join(dict.fromkeys(p.get("source", "한국관광공사") for p in kto))
+            lines.append(f"- 사진 출처를 밝혀야 하므로 글 맨 끝에 '사진 출처: {sources}' 한 줄을 그대로 넣는다.")
         extra = "\n".join(lines)
         client = anthropic.Anthropic(api_key=env.anthropic_key, max_retries=3, timeout=180.0)
         npost = naver.write(client, env.model, post["title"], topic.get("search_keyword") or topic.get("kw_ko", ""),
@@ -385,8 +398,12 @@ def main() -> int:
         # 사진은 언어별로 따로 고른다 (주제가 다르므로)
         # 글 주제 장소의 실제 사진(한국관광공사)을 먼저 찾고, 나머지를 호텔 사진으로 채운다
         used_photos = used_photo_urls(state)
-        kto = tour_photos.find(env.tour_key, topic_places(topic), lang, 10, used_photos)
-        if len(kto) > KTO_PER_POST:
+        group = topic_photos.match(topic)
+        if group:
+            kto = topic_photos.find(group, topic, lang, env.image_base, TOPIC_PER_POST, used_photos)
+        else:
+            kto = tour_photos.find(env.tour_key, topic_places(topic), lang, 10, used_photos)
+        if not group and len(kto) > KTO_PER_POST:
             # 후보 10장 중 글 주제와 맞는 사진을 Claude 가 보고 고른다 (실패하면 앞에서부터)
             import anthropic
             pick = vision.choose(anthropic.Anthropic(api_key=env.anthropic_key), env.model,
@@ -396,10 +413,12 @@ def main() -> int:
             kto = [kto[i] for i in chosen[:KTO_PER_POST]] or kto[:KTO_PER_POST]
         total = seo["editorial_rules"]["images_per_post"]
         usage = images.usage_counter(state)
-        picked = images.pick(manifest, topic["img"], max(2, total - len(kto)), usage)
+        # 교통 주제는 호텔 사진도 외관 2장만 (객실·풍경 사진이 섞이지 않게)
+        picked = (images.pick(manifest, ["exterior"], 2, usage) if group
+                  else images.pick(manifest, topic["img"], max(2, total - len(kto)), usage))
         refs = images.to_refs(picked, env.image_base, lang)
         refs += tour_photos.to_refs(kto, len(refs) + 1, lang)
-        print(f"[info] ({lang}) 사진: 관광공사 {len(kto)}장 + 호텔 {len(picked)}장")
+        print(f"[info] ({lang}) 사진: {'교통 묶음' if group else '관광공사'} {len(kto)}장 + 호텔 {len(picked)}장")
 
         chosen_figs = figures.pick(all_figures, topic, lang)
         fig_refs = figures.to_refs(chosen_figs, env.image_base.rsplit("/", 1)[0])
@@ -412,7 +431,7 @@ def main() -> int:
         print(f"[info] ({lang}) 이번 글 장점: {[p['id'] for p in points]}")
         post = writer.generate(env, hotel_for_post(hotel, points, lang), seo, topic, refs, lang,
                                extra=extra, figure_refs=fig_refs)
-        thumb = make_thumbnail(env, topic, post, lang, picked, used_photos,
+        thumb = make_thumbnail(env, topic, post, lang, picked, used_photos | {p["url"] for p in kto},
                                f"{today:%Y-%m-%d}", args.dry_run)
         html = render.build(post, hotel, topic, refs, lang, figs=fig_refs, thumb=thumb)
         s = writer.stats(post, lang)
