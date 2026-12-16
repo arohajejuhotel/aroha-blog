@@ -3936,13 +3936,69 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-16",
+   "ko_topic": "s22",
+   "ko_images": [
+    "amenity-img-5451-9cf1581a.jpg",
+    "surroundings-2ea8db05.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "parking",
+    "luggage",
+    "brand"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@22e111982718427963d0a0fab7dec13b7e9b2ebc/assets/thumbs/2026-12-16-s22-ko.jpg",
+   "ko": {
+    "title": "제주 기념품, 공항보다 여기서 사세요",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "제주기념품",
+     "제주특산물",
+     "겨울제주여행"
+    ]
+   },
+   "en_topic": "xgen12",
+   "en_images": [
+    "surroundings-se-5c3aeb7c-bab4-4505-9796-8-1eb82d86.jpg",
+    "exterior-2-3c63d4cb.jpg"
+   ],
+   "en_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "en_points": [
+    "walk_peak",
+    "multilingual",
+    "gs25_breakfast",
+    "basecamp"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@efa7e2f74c94f50d0c920d7b44523d0b155567b9/assets/thumbs/2026-12-16-xgen12-en.jpg",
+   "en": {
+    "title": "Pharmacy East Jeju: What To Do If You Get Sick Near Seongsan",
+    "url": "https://arohajeju.blogspot.com/2026/12/pharmacy-east-jeju-guide.html",
+    "id": "3728510763422863538",
+    "labels": [
+     "East Jeju Guide",
+     "Pharmacies",
+     "Medical Care",
+     "Seongsan",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource_photo/32/3052932_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/45/4094045_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/01/3011801_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
@@ -3953,6 +4009,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5872-f5775ce2.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-2-3c63d4cb.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/66/4145466_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource/66/4145466_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg"
  ]
 }
