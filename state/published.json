@@ -4087,13 +4087,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-19",
+   "ko_topic": "d261219",
+   "ko_images": [
+    "exterior-06-c773457b.jpg",
+    "room-deluxedouble-1-c17e8a72.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource/77/3477477_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/78/3477478_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms2/website/32/1804332.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "ocean_view",
+    "multilingual",
+    "economy"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@0d44d9c7ac9f8bcf74a33b1cce7fe21eba479190/assets/thumbs/2026-12-19-d261219-ko.jpg",
+   "ko": {
+    "title": "서귀포 호텔 고르기 전에 알아둘 것들",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "서귀포여행",
+     "성산일출봉",
+     "제주호텔추천"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-2-3c63d4cb.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/66/4145466_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
@@ -4104,6 +4131,10 @@
   "https://tong.visitkorea.or.kr/cms/resource/63/4107963_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource/67/3011867_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/09/3515409_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5878-f7292b4f.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-02-5f3a4198.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg"
  ]
 }
