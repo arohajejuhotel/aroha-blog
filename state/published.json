@@ -4118,13 +4118,39 @@
      "제주호텔추천"
     ]
    }
+  },
+  {
+   "date": "2026-12-20",
+   "ko_topic": "d261220",
+   "ko_images": [
+    "room-deluxedouble-5-1833300f.jpg",
+    "surroundings-83a96d68.jpg",
+    "exterior-04-af53fd06.jpg",
+    "room-deluxe-02-14334e8d.jpg",
+    "room-deluxedouble-7-0eb66836.jpg"
+   ],
+   "ko_photos": [],
+   "ko_points": [
+    "walk_peak",
+    "gs25_breakfast",
+    "basecamp",
+    "direct"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@ad25f276bbefeb678ddebd5f4c8c343efac4ce42/assets/thumbs/2026-12-20-d261220-ko.jpg",
+   "ko": {
+    "title": "협재 맛집, 겨울 제주 서쪽 미식 동선 총정리",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "협재맛집",
+     "제주겨울여행",
+     "제주서쪽여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-83a96d68.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/18/4072718_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/10/4075310_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
@@ -4135,6 +4161,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5878-f7292b4f.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-02-5f3a4198.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg"
+  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-83a96d68.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-03-ae5150ca.jpg"
  ]
 }
