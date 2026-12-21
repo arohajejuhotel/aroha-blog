@@ -4148,13 +4148,67 @@
      "제주서쪽여행"
     ]
    }
+  },
+  {
+   "date": "2026-12-21",
+   "ko_topic": "d261221",
+   "ko_images": [
+    "surroundings-seongsan-73f59874.jpg",
+    "exterior-05-f9e485b9.jpg",
+    "surroundings-img-5878-f7292b4f.jpg",
+    "exterior-05-fb5e7143.jpg",
+    "exterior-02-752c4658.jpg"
+   ],
+   "ko_photos": [],
+   "ko_points": [
+    "walk_peak",
+    "family",
+    "all_trips",
+    "olle"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@a89d98798f516b0f573c2221dc2fec76f425db92/assets/thumbs/2026-12-21-d261221-ko.jpg",
+   "ko": {
+    "title": "성산일출봉 해맞이, 연말연시 교통·주차 완전정리",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "성산일출봉",
+     "연말연시여행",
+     "해맞이정보"
+    ]
+   },
+   "en_topic": "xgen14",
+   "en_images": [
+    "exterior-2-3c63d4cb.jpg",
+    "surroundings-img-6044-c74b81ba.jpg",
+    "surroundings-23-55725333.jpg",
+    "surroundings-c4603ba2.jpg",
+    "surroundings-83a96d68.jpg"
+   ],
+   "en_photos": [],
+   "en_points": [
+    "walk_peak",
+    "brand",
+    "basecamp",
+    "economy"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@801e9b805b4dfbd714bff830f2beb4d4dc5fe205/assets/thumbs/2026-12-21-xgen14-en.jpg",
+   "en": {
+    "title": "Emergency Numbers in Korea: A Jeju Safety Guide for Travellers",
+    "url": "https://arohajeju.blogspot.com/2026/12/emergency-numbers-korea-jeju-guide.html",
+    "id": "6516902575207275421",
+    "labels": [
+     "Jeju Island Guide",
+     "Safety Tips",
+     "Emergency Numbers",
+     "Seongsan",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/18/4072718_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/10/4075310_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/63/4107963_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource/67/3011867_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/09/3515409_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
@@ -4165,6 +4219,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-83a96d68.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-03-ae5150ca.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-03-ae5150ca.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-f9e485b9.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-fb5e7143.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-c4603ba2.jpg"
  ]
 }
