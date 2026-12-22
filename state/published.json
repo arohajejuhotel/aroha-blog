@@ -4206,13 +4206,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-22",
+   "ko_topic": "d261222",
+   "ko_images": [
+    "room-deluxe-06-4b84c40e.jpg",
+    "surroundings-se-5c3aeb7c-bab4-4505-9796-8-1eb82d86.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms2/website/27/1804227.jpg",
+    "https://tong.visitkorea.or.kr/cms2/website/26/1804226.jpg",
+    "https://tong.visitkorea.or.kr/cms2/website/25/1804225.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "gs25",
+    "ratings",
+    "parking"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@20cf713a6b620dc5d86b57c247ad828877c2204d/assets/thumbs/2026-12-22-d261222-ko.jpg",
+   "ko": {
+    "title": "협재 해수욕장, 겨울에도 에메랄드빛 바다를 보러 가는 이유",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "협재해수욕장",
+     "겨울제주여행",
+     "제주서쪽여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/67/3011867_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/09/3515409_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5878-f7292b4f.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-02-5f3a4198.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
@@ -4223,6 +4250,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-f9e485b9.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-fb5e7143.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-c4603ba2.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-c4603ba2.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-2ea8db05.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/63/4107963_image2_1.JPG",
+  "https://tong.visitkorea.or.kr/cms/resource/98/3556298_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/00/3556300_image2_1.jpg"
  ]
 }
