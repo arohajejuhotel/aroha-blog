@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import re
 import sys
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -242,11 +243,15 @@ def save_naver_version(env, topic, post, url, picked, kto, points, day, thumb_so
         body_picked = [p for p in picked if f"{env.image_base}/{p['file']}" != thumb_source]
         for i, p in enumerate(body_kto, 1):
             dst = tmp / f"kto{i}.jpg"
-            if p.get("local"):
-                dst.write_bytes(Path(p["local"]).read_bytes())
-            else:
-                dst.write_bytes(urllib.request.urlopen(
-                    urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
+            try:
+                if p.get("local"):
+                    dst.write_bytes(Path(p["local"]).read_bytes())
+                else:
+                    dst.write_bytes(urllib.request.urlopen(
+                        urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
+            except OSError as exc:  # 사진 한 장 때문에 원고를 통째로 놓치지 않는다
+                print(f"::warning title=TourAPI::사진 내려받기 실패 {type(exc).__name__}")
+                continue
             photos.append(dst)
         photos += [settings.ROOT / "assets" / "img" / p["file"] for p in body_picked]
         lines = [
@@ -408,6 +413,14 @@ def main() -> int:
             kto = topic_photos.find(group, topic, lang, env.image_base, TOPIC_PER_POST, used_photos)
         else:
             kto = tour_photos.find(env.tour_key, topic_places(topic), lang, 10, used_photos)
+            # 장소 사진이 한 장도 없으면 글과 안 맞는 호텔 사진만 남는다 → 쉬었다 다시 받아 본다
+            for attempt in range(2):
+                if kto or not env.tour_key or args.dry_run:
+                    break
+                print(f"::warning title=TourAPI::장소 사진 0장, 5분 뒤 다시 시도 ({attempt + 1}/2)")
+                time.sleep(300)
+                tour_photos.reset()
+                kto = tour_photos.find(env.tour_key, topic_places(topic), lang, 10, used_photos)
         if not group and len(kto) > KTO_PER_POST:
             # 후보 10장 중 글 주제와 맞는 사진을 Claude 가 보고 고른다 (실패하면 앞에서부터)
             import anthropic
@@ -499,6 +512,7 @@ def main() -> int:
         else:
             posts.append(entry)
         settings.save_state(state)
+        tour_photos.save_cache()
         print(f"[ok] ({lang}) 기록 저장 (누적 {len(posts)}일)")
 
     return 0

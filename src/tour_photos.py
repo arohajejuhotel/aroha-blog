@@ -12,14 +12,56 @@
 - 사진은 원본 주소(tong.visitkorea.or.kr)를 그대로 쓰고 자르거나 고치지 않는다.
 """
 
+import json
 import time
 
 import requests
 
+from src import settings
+
 BASE = "https://apis.data.go.kr/B551011"
 # 예전 areaCode(39)로 거르면 관광지 다수가 빠진다. 법정동 시도 코드(제주=50)를 쓴다.
 JEJU_REGION = "50"
-TIMEOUT = 20
+TIMEOUT = (10, 40)  # 연결, 응답 대기(초)
+BACKOFF = (10, 30)  # 다시 시도하기 전 쉬는 시간
+GIVE_UP_AFTER = 2  # 연달아 이만큼 실패하면 서버가 안 되는 것으로 보고 더 기다리지 않는다
+CACHE_FILE = settings.STATE_DIR / "tour_cache.json"  # 장소별로 마지막에 받은 사진 목록
+_failed_calls = 0
+_cache = None
+
+
+def reset() -> None:
+    """한참 쉰 뒤 API 를 다시 두드려 보기 전에 부른다."""
+    global _failed_calls
+    _failed_calls = 0
+
+
+def _load_cache() -> dict:
+    global _cache
+    if _cache is None:
+        try:
+            _cache = json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _cache = {}
+    return _cache
+
+
+def save_cache() -> None:
+    """이번에 받은 사진 목록을 저장한다 (다음에 API 가 안 될 때 쓴다)."""
+    if _cache:
+        CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_FILE.write_text(json.dumps(_cache, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _cached(kind: str, place: str, found: list) -> list:
+    """받아온 목록은 기억해 두고, 못 받았으면 지난번 목록을 돌려준다."""
+    cache, key = _load_cache(), f"{kind}:{place}"
+    if found:
+        cache[key] = [dict(p) for p in found]
+        return found
+    if cache.get(key):
+        print(f"[warn] TourAPI '{place}' 사진을 못 받아 저장해 둔 목록 {len(cache[key])}장을 씁니다")
+    return [dict(p) for p in cache.get(key, [])]
 
 # 관광지 12, 문화시설 14, 축제·행사 15, 여행코스 25, 레포츠 28.
 # 음식점(39)·숙박(32)·쇼핑(38)은 가게 홍보 사진이라 쓰지 않는다.
@@ -35,8 +77,11 @@ def _call(key: str, service: str, op: str, **params) -> list:
     params.update(serviceKey=key, MobileOS="ETC", MobileApp="AROHA", _type="json")
     params.setdefault("numOfRows", 20)
     params.setdefault("pageNo", 1)
-    data = None
-    for attempt in range(2):
+    global _failed_calls
+    if _failed_calls >= GIVE_UP_AFTER:
+        return []
+    data, error = None, ""
+    for attempt in range(len(BACKOFF) + 1):
         try:
             resp = requests.get(f"{BASE}/{service}/{op}", params=params, timeout=TIMEOUT)
             data = resp.json()
@@ -44,10 +89,16 @@ def _call(key: str, service: str, op: str, **params) -> list:
         except (requests.RequestException, ValueError) as exc:
             # 오류 메시지에 요청 주소(serviceKey 포함)가 들어가므로 그대로 찍지 않는다.
             # 공개 저장소의 Actions 로그에 키가 남는다.
-            print(f"[warn] TourAPI {op} 실패 ({type(exc).__name__}), 재시도 {attempt + 1}/2")
-            time.sleep(2)
+            error = type(exc).__name__
+            print(f"[warn] TourAPI {op} 실패 ({error}), 시도 {attempt + 1}/{len(BACKOFF) + 1}")
+            if attempt < len(BACKOFF):
+                time.sleep(BACKOFF[attempt])
     if data is None:
+        _failed_calls += 1
+        # 로그인 없이도 실행 화면에 보이는 경고 (키는 넣지 않는다)
+        print(f"::warning title=TourAPI::{op} {error}")
         return []
+    _failed_calls = 0
     header = data.get("response", {}).get("header", {})
     if header.get("resultCode") != "0000":
         print(f"[warn] TourAPI {op} 오류: {header}")
@@ -68,6 +119,14 @@ def _credit(lang: str, license_name: str = "", photographer: str = "") -> str:
 
 
 def _place_photos(key: str, place: str, lang: str) -> list:
+    return _cached("place", place, _fetch_place(key, place))
+
+
+def _gallery_photos(key: str, place: str) -> list:
+    return _cached("gallery", place, _fetch_gallery(key, place))
+
+
+def _fetch_place(key: str, place: str) -> list:
     """관광정보 서비스: 장소 검색 → 대표 사진 + 상세 사진 (저작권 유형이 확인된 것만)."""
     found = []
     items = [i for i in _call(key, "KorService2", "searchKeyword2", keyword=place,
@@ -97,7 +156,7 @@ def _place_photos(key: str, place: str, lang: str) -> list:
     return found
 
 
-def _gallery_photos(key: str, place: str) -> list:
+def _fetch_gallery(key: str, place: str) -> list:
     """관광사진 갤러리: 키워드 검색. 촬영자 표기를 붙인다. 변형하지 않는다."""
     found = []
     for item in _call(key, "PhotoGalleryService1", "gallerySearchList1",
