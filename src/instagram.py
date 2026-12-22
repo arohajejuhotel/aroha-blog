@@ -124,7 +124,7 @@ def gather_candidates(env, topic: dict, places: list, manifest: list, usage, rec
         add_place(places, 8)
         add_place([p for p in NEARBY if p not in places][:2], 3)
         hotel = images.pick(manifest, ["surroundings", "exterior"], 6, usage)
-        hotel += images.pick(manifest, topic.get("img", ["surroundings"]), 4, usage)
+        hotel = images.unique(hotel + images.pick(manifest, topic.get("img", ["surroundings"]), 4, usage))
     for img in hotel:
         cands.append({"url": f"{env.image_base}/{img['file']}", "credit": "",
                       "local": str(settings.ROOT / "assets" / "img" / img["file"])})

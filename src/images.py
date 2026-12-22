@@ -5,6 +5,41 @@
 
 import random
 from collections import Counter
+from functools import lru_cache
+
+from PIL import Image
+
+from src import settings
+
+SAME_PHOTO_BITS = 10  # 256비트 중 이만큼 이하로 다르면 같은 사진으로 본다
+
+
+@lru_cache(maxsize=None)
+def _fingerprint(file: str):
+    """사진 생김새 지문. 파일 이름·형식이 달라도 같은 장면이면 거의 같다."""
+    try:
+        with Image.open(settings.ROOT / "assets" / "img" / file) as im:
+            px = im.convert("L").resize((17, 16), Image.LANCZOS).tobytes()
+    except OSError:
+        return None
+    return sum(1 << (r * 16 + c) for r in range(16) for c in range(16)
+               if px[r * 17 + c] > px[r * 17 + c + 1])
+
+
+def same_photo(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    x, y = _fingerprint(a), _fingerprint(b)
+    return x is not None and y is not None and bin(x ^ y).count("1") <= SAME_PHOTO_BITS
+
+
+def unique(items: list) -> list:
+    """같은 사진(복사본 포함)은 처음 것만 남긴다."""
+    kept = []
+    for item in items:
+        if not any(same_photo(item["file"], k["file"]) for k in kept):
+            kept.append(item)
+    return kept
 
 
 def _score(image, usage: Counter, wanted: list) -> tuple:
@@ -20,9 +55,12 @@ def pick(manifest: list, wanted_tags: list, count: int, usage: Counter) -> list:
     chosen = []
     seen = set()
 
+    def fresh(image) -> bool:
+        return not any(same_photo(image["file"], c["file"]) for c in chosen)
+
     # 1순위: 요청된 태그를 순서대로 훑으며 태그당 최소 1장씩 확보
     for tag in wanted_tags:
-        pool = [i for i in manifest if tag in i["tags"] and i["file"] not in seen]
+        pool = [i for i in manifest if tag in i["tags"] and i["file"] not in seen and fresh(i)]
         if not pool:
             continue
         pool.sort(key=lambda i: _score(i, usage, wanted_tags))
@@ -40,6 +78,8 @@ def pick(manifest: list, wanted_tags: list, count: int, usage: Counter) -> list:
     for img in pool:
         if len(chosen) >= count:
             return chosen
+        if not fresh(img):
+            continue
         chosen.append(img)
         seen.add(img["file"])
 
@@ -53,6 +93,8 @@ def pick(manifest: list, wanted_tags: list, count: int, usage: Counter) -> list:
     for img in fallback:
         if len(chosen) >= count:
             break
+        if not fresh(img):
+            continue
         chosen.append(img)
         seen.add(img["file"])
 

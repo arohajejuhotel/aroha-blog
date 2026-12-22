@@ -262,6 +262,9 @@ def build(post: dict, hotel: dict, topic: dict, refs: list, lang: str,
           cross_url: str = "", figs: list = (), thumb: dict = None) -> str:
     """최종 Blogger 본문 HTML."""
     body = _insert_figures(post["body_html"], list(figs))
+    # 썸네일 바탕으로 쓴 사진은 본문에 한 번 더 넣지 않는다
+    if thumb:
+        refs = [r for r in refs if r["url"] != thumb.get("source")]
     body = _insert_images(body, refs)
     image_urls = ([thumb["url"]] if thumb else []) + [r["url"] for r in refs]
     parts = [

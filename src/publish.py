@@ -215,14 +215,16 @@ def make_thumbnail(env, topic, post, lang, picked_hotel, used, day, dry_run):
         thumbnail.make(lines, topic["cat"], lang, photo, credit, out,
                        badge=tuple(topic.get("badge", ())) if lang == "ko" else ())
         if dry_run:
-            return {"url": out.resolve().as_uri(), "alt": post["title"], "credit": credit}
-        return {"url": thumbnail.publish(out), "alt": post["title"], "credit": credit}
+            return {"url": out.resolve().as_uri(), "alt": post["title"], "credit": credit,
+                    "source": choice["url"]}
+        return {"url": thumbnail.publish(out), "alt": post["title"], "credit": credit,
+                "source": choice["url"]}
     except Exception as exc:  # noqa: BLE001 — 썸네일 때문에 그날 발행을 놓치지 않는다
         print(f"[warn] ({lang}) 썸네일 생성 실패, 썸네일 없이 진행: {type(exc).__name__}: {exc}")
         return None
 
 
-def save_naver_version(env, topic, post, url, picked, kto, points, day) -> None:
+def save_naver_version(env, topic, post, url, picked, kto, points, day, thumb_source="") -> None:
     """한국어 글의 네이버 블로그용 원고와 사진을 구글 드라이브에 저장한다. 실패해도 발행에는 영향 없음."""
     if not gdrive.enabled():
         return
@@ -235,7 +237,10 @@ def save_naver_version(env, topic, post, url, picked, kto, points, day) -> None:
         thumb = thumbnail.THUMB_DIR / f"{day}-{topic['id']}-ko.jpg"
         if thumb.exists():
             photos.append(thumb)
-        for i, p in enumerate(kto, 1):
+        # 썸네일 바탕으로 쓴 사진은 본문 사진에서 뺀다
+        body_kto = [p for p in kto if p["url"] != thumb_source]
+        body_picked = [p for p in picked if f"{env.image_base}/{p['file']}" != thumb_source]
+        for i, p in enumerate(body_kto, 1):
             dst = tmp / f"kto{i}.jpg"
             if p.get("local"):
                 dst.write_bytes(Path(p["local"]).read_bytes())
@@ -243,7 +248,7 @@ def save_naver_version(env, topic, post, url, picked, kto, points, day) -> None:
                 dst.write_bytes(urllib.request.urlopen(
                     urllib.request.Request(p["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
             photos.append(dst)
-        photos += [settings.ROOT / "assets" / "img" / p["file"] for p in picked]
+        photos += [settings.ROOT / "assets" / "img" / p["file"] for p in body_picked]
         lines = [
             "- 글쓴이는 호텔아로하 직원. 이 동네와 호텔을 자랑스러워하며 자신 있게 추천한다. 존댓말.",
             "- 호텔의 단점(객실 크기, 시설 연식, 없는 시설, 일회용품, 조식)은 절대 쓰지 않는다.",
@@ -464,7 +469,8 @@ def main() -> int:
             if url and not args.draft:
                 link_related(client, created["id"], lang)
         if lang == "ko" and not args.draft:
-            save_naver_version(env, topic, post, url, picked, kto, points, f"{today:%Y-%m-%d}")
+            save_naver_version(env, topic, post, url, picked, kto, points, f"{today:%Y-%m-%d}",
+                               (thumb or {}).get("source", ""))
             save_instagram_version(env, topic, post, url, picked, kto, hotel, manifest, state,
                                    f"{today:%Y-%m-%d}")
         if not args.draft and url:
