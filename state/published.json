@@ -4388,13 +4388,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-26",
+   "ko_topic": "s24",
+   "ko_images": [
+    "surroundings-seongsan-73f59874.jpg",
+    "exterior-06-c773457b.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/93/1876193_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "family",
+    "sunrise",
+    "direct"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@9ad4e93930bbed002c24e50a25096751c55df4c0/assets/thumbs/2026-12-26-s24-ko.jpg",
+   "ko": {
+    "title": "성산 새벽, 일출 전 한 시간에 일어나는 일들",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "성산일출봉",
+     "성산새벽",
+     "제주겨울여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/63/4107963_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource/98/3556298_image2_1.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/00/3556300_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5872-f5775ce2.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/lobby-recep-011-f0e53387.jpg",
@@ -4405,6 +4432,10 @@
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/66/3096066_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-fb5e7143.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg"
  ]
 }
