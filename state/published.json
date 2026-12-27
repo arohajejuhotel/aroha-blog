@@ -4419,13 +4419,41 @@
      "제주겨울여행"
     ]
    }
+  },
+  {
+   "date": "2026-12-27",
+   "ko_topic": "j11",
+   "ko_images": [
+    "exterior-05-fb5e7143.jpg",
+    "exterior-04-af53fd06.jpg"
+   ],
+   "ko_photos": [
+    "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-blue.jpg",
+    "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-inside.jpg",
+    "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/jeju-airport.jpg",
+    "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-stop-island.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "gs25_breakfast",
+    "ratings",
+    "parking"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@d451b3ab054aa4df5c22c542235851fc8b66c097/assets/thumbs/2026-12-27-j11-ko.jpg",
+   "ko": {
+    "title": "제주공항 버스 타고 성산·서귀포·협재 가는 법",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "제주공항버스",
+     "제주교통정보",
+     "제주뚜벅이여행"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
-  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/lobby-recep-011-f0e53387.jpg",
-  "https://tong.visitkorea.or.kr/cms/resource/70/3543170_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/71/3543171_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/88/3543188_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/83/3516583_image2_1.jpg",
@@ -4436,6 +4464,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-fb5e7143.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/jeju-airport.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-stop-island.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-city-tour.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg"
  ]
 }
