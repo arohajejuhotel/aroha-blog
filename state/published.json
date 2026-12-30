@@ -4542,13 +4542,69 @@
      "겨울제주"
     ]
    }
+  },
+  {
+   "date": "2026-12-30",
+   "ko_topic": "d261230",
+   "ko_images": [
+    "room-stanocean-02-5f3a4198.jpg",
+    "surroundings-img-6044-c74b81ba.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms2/website/29/1804229.jpg",
+    "https://tong.visitkorea.or.kr/cms2/website/30/1804230.jpg",
+    "https://tong.visitkorea.or.kr/cms2/website/13/1832313.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "basecamp",
+    "sunrise",
+    "olle"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@01ed6a7d9acfe225ea7697b0b8cb0907e911f02e/assets/thumbs/2026-12-30-d261230-ko.jpg",
+   "ko": {
+    "title": "협재 카페 투어, 겨울 오션뷰 완전정리",
+    "url": "",
+    "id": "",
+    "labels": [
+     "제주전역여행",
+     "협재카페투어",
+     "제주겨울여행",
+     "제주서쪽여행"
+    ]
+   },
+   "en_topic": "xgen18",
+   "en_images": [
+    "surroundings-img-6063-cb50d320.jpg",
+    "surroundings-img-5739-79b7a9b5.jpg"
+   ],
+   "en_photos": [
+    "https://tong.visitkorea.or.kr/cms2/website/71/1414471.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg"
+   ],
+   "en_points": [
+    "walk_peak",
+    "sunrise",
+    "library",
+    "ratings"
+   ],
+   "en_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@6916af74d36a30ddbd515511aeff1c55f5f92322/assets/thumbs/2026-12-30-xgen18-en.jpg",
+   "en": {
+    "title": "Ferry to Jeju Island: Routes, Booking, and the Crossing Time",
+    "url": "https://arohajeju.blogspot.com/2026/12/ferry-to-jeju-island-guide.html",
+    "id": "6119730926489609224",
+    "labels": [
+     "Jeju Island Guide",
+     "Getting to Jeju",
+     "Jeju Transportation",
+     "Ferry Travel",
+     "English"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-02-752c4658.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-05-fb5e7143.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-1-72b94dbe.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/jeju-airport.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-stop-island.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-city-tour.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
@@ -4559,6 +4615,10 @@
   "https://tong.visitkorea.or.kr/cms/resource_photo/24/4156224_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6063-cb50d320.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-02-5f3a4198.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg"
  ]
 }
