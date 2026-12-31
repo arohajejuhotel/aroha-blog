@@ -4602,13 +4602,40 @@
      "English"
     ]
    }
+  },
+  {
+   "date": "2026-12-31",
+   "ko_topic": "d261231",
+   "ko_images": [
+    "exterior-1-72b94dbe.jpg",
+    "surroundings-img-6144-7362eff9.jpg"
+   ],
+   "ko_photos": [
+    "https://tong.visitkorea.or.kr/cms/resource_photo/14/3460314_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/64/3077364_image2_1.jpg",
+    "https://tong.visitkorea.or.kr/cms/resource/05/3077605_image2_1.jpg"
+   ],
+   "ko_points": [
+    "walk_peak",
+    "gs25_breakfast",
+    "parking",
+    "multilingual"
+   ],
+   "ko_thumb": "https://cdn.jsdelivr.net/gh/arohajejuhotel/aroha-blog@51b54fb6e2631927e914d2f4e040f63af1557471/assets/thumbs/2026-12-31-d261231-ko.jpg",
+   "ko": {
+    "title": "한라산 탐방예약 1월 마감시간과 겨울 코스 가이드",
+    "url": "",
+    "id": "",
+    "labels": [
+     "성산여행정보",
+     "한라산",
+     "겨울제주여행",
+     "한라산탐방예약"
+    ]
+   }
   }
  ],
  "insta_photos": [
-  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-stop-island.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/topic/transport/bus-city-tour.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-5872-f5775ce2.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://tong.visitkorea.or.kr/cms/resource/00/4098400_image2_1.JPG",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
@@ -4619,6 +4646,10 @@
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-img-6044-c74b81ba.jpg",
   "https://tong.visitkorea.or.kr/cms/resource_photo/26/3052926_image2_1.jpg",
   "https://arohajejuhotel.github.io/aroha-blog/assets/img/room-stanocean-02-5f3a4198.jpg",
-  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg"
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/exterior-04-af53fd06.jpg",
+  "https://arohajejuhotel.github.io/aroha-blog/assets/img/surroundings-sunrise-5038cbe7.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/14/3460314_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource_photo/42/3460442_image2_1.jpg",
+  "https://tong.visitkorea.or.kr/cms/resource/75/4145775_image2_1.jpg"
  ]
 }
